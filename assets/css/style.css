@@ -1,0 +1,118 @@
+:root {
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --secondary: #3b82f6;
+  --bg: hsl(210, 40%, 98%);
+  --text-main: #1e293b;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+}
+
+.view {
+  display: none;
+  min-height: 100vh;
+}
+
+.view.active {
+  display: block;
+}
+
+#view-pos.active {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.btn-icon {
+  background: white;
+  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--bg);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sidebar-view {
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.2s;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-view.active {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: all;
+  position: relative; /* Take up space when active */
+}
+
+.product-grid.no-icons .product-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.product-grid.no-icons .product-name {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: clamp(0.85rem, 10cqw, 1.125rem); /* Increased size */
+  color: var(--text-main);
+  margin-bottom: 0.125rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.product-price {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: clamp(0.7rem, 7cqw, 0.9375rem); /* Increased price size */
+}
